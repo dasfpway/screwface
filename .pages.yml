@@ -1410,10 +1410,38 @@ content:
                 label: Price for all of them
                 type: number
                 required: true
+      - name: shipping
+        label: Shipping
+        type: object
+        description: Used on the Stripe payment page. Real payments stay closed until a price is set.
+        fields:
+          - name: price
+            label: Shipping price
+            type: number
+            description: One flat price per order. Enter 0 for free shipping.
+            options:
+              min: 0
+          - name: free_over
+            label: Free shipping over (optional)
+            type: number
+            description: Order total after the bundle deal. Leave empty for never.
+            options:
+              min: 0
+          - name: countries
+            label: Ships to
+            type: select
+            description: Nothing chosen = Canada only.
+            options:
+              multiple: true
+              values:
+                - value: CA
+                  label: Canada
+                - value: US
+                  label: United States
       - name: checkout_link
         label: Checkout link
         type: string
-        description: Where the Checkout button goes. Empty = the button does nothing.
+        description: Where the Checkout button goes. Leave empty to use Stripe.
         pattern:
           regex: ^(https://\S+)?$
           message: Paste a full address starting with https://

@@ -1,0 +1,10 @@
+---
+layout: null
+---
+{
+  "products": {{ site.data.products | jsonify }},
+  "sizes": {{ site.data.site.sizes | jsonify }},
+  "bundle": {{ site.data.site.bundle | jsonify }},
+  "currency": {{ site.data.site.currency_code | jsonify }},
+  "shipping": {{ site.data.site.shipping | jsonify }}
+}

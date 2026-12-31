@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings. The build and deploy commands live in the Cloudflare dashboard.
+  "name": "screwface",
+  "main": "_worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "keep_vars": true,
+  "assets": { "directory": "_site", "binding": "ASSETS" }
+}
