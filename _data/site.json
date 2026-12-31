@@ -41,6 +41,10 @@
       }
     ]
   },
+  "shipping": {
+    "canada": 15.99,
+    "usa": 25.99
+  },
   "checkout_link": "",
   "signup_link": "",
   "footer": {
