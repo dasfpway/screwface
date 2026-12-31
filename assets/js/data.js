@@ -23,5 +23,6 @@ const SITE = {
   currency:   {{ site.data.site.currency_code | jsonify }} || '',
   sizes:      {{ site.data.site.sizes | jsonify }} || [],
   bundle:     {{ site.data.site.bundle | jsonify }} || {},
+  shipping:   {{ site.data.site.shipping | jsonify }} || {},
   signupLink: {{ site.data.site.signup_link | jsonify }} || ''
 };
