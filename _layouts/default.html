@@ -98,7 +98,7 @@
     <div class="drawer__row"><span>{{ t.bag_subtotal | escape }}</span><span data-cart-gross>{{ cfg.currency_symbol }}0</span></div>
     <div class="drawer__row drawer__row--save" data-saved-row hidden><span>{{ t.bag_discount | escape }}</span><span data-cart-saved>− {{ cfg.currency_symbol }}0</span></div>
     <div class="drawer__row drawer__row--total"><span>{{ t.bag_total | escape }}</span><strong data-cart-total>{{ cfg.currency_symbol }}0 {{ cfg.currency_code }}</strong></div>
-    <div class="drawer__row"><span class="small">{{ t.bag_shipping | escape }}</span><span class="small">{{ t.bag_shipping_note | escape }}</span></div>
+    <div class="drawer__row"><span class="small">{{ site.data.shop_info.bag_label | escape }}</span><span class="small">{{ site.data.shop_info.bag_note | escape }}</span></div>
     <a class="btn btn--fill btn--block" style="margin-top:16px" href="{{ cfg.checkout_link | default: '#' | escape }}">{{ t.checkout | escape }} <i></i></a>
   </div>
 </aside>
