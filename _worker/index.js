@@ -102,6 +102,8 @@ async function checkout(request, env) {
     mode: 'payment',
     success_url: origin + '/thank-you?session_id={CHECKOUT_SESSION_ID}',
     cancel_url: origin + '/shop',
+    /* never offer Klarna (higher fees), whatever the Stripe account has switched on */
+    'excluded_payment_method_types[0]': 'klarna',
     'metadata[order]': bag.lines.map(l => `${l.qty} x ${l.label}`).join('; ').slice(0, 500)
   };
   bag.lines.forEach((l, i) => {
