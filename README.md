@@ -13,7 +13,8 @@ rebuilds the site by itself (with Jekyll) after every save. No servers, no paid 
 |---|---|
 | Shop → Products | Add, remove, reorder, hide, sold out, prices, photos, sizes |
 | Shop → Categories | Product groups and the shop filter buttons |
-| Shop → Product page text | Fold-out info, size guide link, notes |
+| Shop → Shipping, returns & sizing | One place for shipping, returns, sizing and the product fold-outs. Updates every product, the bag, and the Shipping and Size Guide pages |
+| Shop → Product page text | Size guide link, bundle note, small labels |
 | Pages → Home / Shop / Lookbook / Our Story | Every section: edit, drag to reorder, add, delete |
 | Pages → Extra pages | Create new pages. "Size Guide" becomes `size-guide.html`; link to it from Menus |
 | Menus | Top menu, dropdowns, current drop, footer links, social links |
@@ -25,7 +26,7 @@ Good to know:
 
 - **Text styles:** a new line is a line break. `*asterisks*` give the light or italic accent style.
 - **Prices in sentences** ("four for $125") are ordinary text. After a price change, also check
-  Home, Shop, Lookbook, Product page text, Categories and the footer menu.
+  Home, Shop, Lookbook, Product page text, the Bundle pricing fold-out, Categories and the footer menu.
 - **Uploads:** photos up to 10 MB (2000px wide is plenty), videos up to 20 MB. For the music
   video, paste a YouTube link in its section instead.
 - **Undo:** every save is a commit, so any earlier version can be restored from GitHub history.
