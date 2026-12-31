@@ -80,16 +80,19 @@ async function checkout(request, env) {
   if (!file.ok) return closed('checkout-data.json is missing from the build.');
   const store = await file.json();
   const ship = store.shipping || {};
-  const shipSet = !blank(ship.price) && Number(ship.price) >= 0;
-  /* Test payments work without a shipping price; real ones must not ship for free by accident. */
-  if (!shipSet && /_live_/.test(key)) return closed('set a shipping price in Pages CMS (Settings > Shipping).');
+  /* A country with no price set in Pages CMS is not shipped to. */
+  const rates = { CA: ship.canada, US: ship.usa };
+  const countries = Object.keys(rates).filter(c => !blank(rates[c]) && Number(rates[c]) >= 0);
+  if (!countries.length) return closed('set a shipping price in Pages CMS (Settings > Shipping).');
 
-  let items;
+  let items, country;
   try {
     const text = await request.text();
     if (text.length > 20000) throw new Error('too long');
-    items = JSON.parse(text).items;
+    ({ items, country } = JSON.parse(text));
   } catch (e) { return json(400, { error: 'Your bag could not be read. Please refresh and try again.' }); }
+
+  if (!countries.includes(country)) return json(400, { error: 'Please choose where we are shipping to.' });
 
   let bag;
   try { bag = priceBag(items, store); } catch (e) {
@@ -115,17 +118,15 @@ async function checkout(request, env) {
     if (l.photo) form[`${at}[price_data][product_data][images][0]`] = new URL(l.photo, origin + '/').href;
   });
 
-  const countries = Array.isArray(ship.countries) && ship.countries.length ? ship.countries : ['CA'];
-  countries.forEach((c, i) => { form[`shipping_address_collection[allowed_countries][${i}]`] = c; });
-  if (shipSet) {
-    const free = !blank(ship.free_over) && Number(ship.free_over) > 0 && bag.total >= cents(ship.free_over);
-    const cost = free ? 0 : cents(ship.price);
-    const at = 'shipping_options[0][shipping_rate_data]';
-    form[`${at}[type]`] = 'fixed_amount';
-    form[`${at}[display_name]`] = cost ? 'Shipping' : 'Free shipping';
-    form[`${at}[fixed_amount][amount]`] = cost;
-    form[`${at}[fixed_amount][currency]`] = currency;
-  }
+  /* One country per checkout, so nobody can pick the cheaper rate for the other one. */
+  const free = !blank(ship.free_over) && Number(ship.free_over) > 0 && bag.total >= cents(ship.free_over);
+  const cost = free ? 0 : cents(rates[country]);
+  const rate = 'shipping_options[0][shipping_rate_data]';
+  form['shipping_address_collection[allowed_countries][0]'] = country;
+  form[`${rate}[type]`] = 'fixed_amount';
+  form[`${rate}[display_name]`] = cost ? 'Shipping' : 'Free shipping';
+  form[`${rate}[fixed_amount][amount]`] = cost;
+  form[`${rate}[fixed_amount][currency]`] = currency;
 
   if (bag.saved > 0) {
     /* One reusable coupon per discount amount, so the Stripe account stays tidy. */
