@@ -1,0 +1,11 @@
+{%- comment -%} Text comes from Shop → Shipping, returns & sizing (_data/shop_info.json), so every page using it stays in step. {%- endcomment -%}
+{% assign s = include.s %}{% assign info_items = site.data.shop_info[s.show] %}{% if info_items.size > 0 %}<section class="section--tight wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="pillars{% unless info_items.size == 4 %} pillars--3{% endunless %}">
+    {% for item in info_items %}<div class="pillar" data-reveal{% unless forloop.first %} style="--d:{{ forloop.index0 | times: 0.08 }}s"{% endunless %}>
+      <span class="pillar__n">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+      <h3>{% include fmt.html text=item.title %}</h3>
+      <p>{% include fmt.html text=item.text %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>{% endif %}
