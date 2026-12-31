@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- assign t = site.data.labels -%}
+{%- assign t = site.data.labels -%}{%- assign info = site.data.shop_info -%}
 <main data-pdp>
 
 <section class="wrap pdp">
@@ -24,12 +24,12 @@ layout: default
     <div class="sizes"></div>
 
     <button class="btn btn--fill btn--block" style="margin-top:26px" data-p-add>{{ t.add_to_bag | escape }} <i></i></button>
-    {% if page.shipping_note.size > 0 %}<p class="small" style="margin-top:14px;text-align:center">{% include fmt.html text=page.shipping_note %}</p>{% endif %}
+    {% if info.button_note.size > 0 %}<p class="small" style="margin-top:14px;text-align:center">{% include fmt.html text=info.button_note %}</p>{% endif %}
 
     <div style="margin-top:44px">
-      {% for a in page.accordions %}<div class="acc"{% if forloop.last %} style="border-bottom:1px solid var(--line)"{% endif %}>
+      {% for a in info.fold_outs %}{% assign acc_text = a.text | strip %}{% if a.shared.size > 0 %}{% for item in info[a.shared] %}{% if item.on_product %}{% assign acc_text = acc_text | append: " " | append: item.text | strip %}{% endif %}{% endfor %}{% endif %}<div class="acc"{% if forloop.last %} style="border-bottom:1px solid var(--line)"{% endif %}>
         <button class="acc__btn">{{ a.title | escape }} <i>+</i></button>
-        <div class="acc__panel">{% include paras.html text=a.text gap=" " last_gap="" %}</div>
+        <div class="acc__panel">{% include paras.html text=acc_text gap=" " last_gap="" %}</div>
       </div>
       {% endfor %}
     </div>
