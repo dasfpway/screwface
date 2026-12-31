@@ -5,10 +5,10 @@
     "price": 40,
     "category": "hoodies",
     "photos": [
-      "assets/img/on-grey-front.jpg",
-      "assets/img/on-grey-back.jpg",
-      "assets/img/on-grey-left.jpg",
-      "assets/img/on-grey-right.jpg"
+      "assets/img/on-grey-speckle-front.jpg",
+      "assets/img/on-grey-speckle-back.jpg",
+      "assets/img/on-grey-speckle-left.jpg",
+      "assets/img/on-grey-speckle-right.jpg"
     ],
     "note": "Signature script across the chest, \"today for me tomorrow for you\" written across the back.",
     "print": "today for me tomorrow for you",
@@ -68,7 +68,7 @@
     "category": "hoodies",
     "photos": [
       "assets/img/on-green-front.jpg",
-      "assets/img/on-green-back.jpg",
+      "assets/img/on-green-print-back.jpg",
       "assets/img/on-green-left.jpg",
       "assets/img/on-green-right.jpg"
     ],
