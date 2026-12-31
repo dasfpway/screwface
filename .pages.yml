@@ -820,6 +820,29 @@ components:
         pattern:
           regex: ^[a-z0-9-]*$
           message: Lowercase letters, numbers and dashes only.
+  s_shared_info:
+    type: object
+    label: Shipping or size info (shared)
+    fields:
+      - name: show
+        label: Which info
+        type: select
+        required: true
+        description: The words are edited in Shop → Shipping, returns & sizing.
+        options:
+          values:
+            - value: shipping
+              label: Shipping & returns
+            - value: size
+              label: Size & fit
+        default: shipping
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
   sections:
     type: block
     label: Sections
@@ -893,6 +916,9 @@ components:
       - name: signup
         label: Email sign-up
         component: s_signup
+      - name: shared_info
+        label: Shipping or size info (shared)
+        component: s_shared_info
 content:
   - name: shop_group
     label: Shop
@@ -1016,6 +1042,91 @@ content:
             pattern:
               regex: ^[a-z0-9-]+$
               message: Lowercase letters, numbers and dashes only.
+      - name: shop_info
+        label: Shipping, returns & sizing
+        type: file
+        path: _data/shop_info.json
+        icon: DeliveryTruck01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: shipping
+            label: Shipping & returns
+            type: object
+            description: Change it once here. It updates the Shipping & Returns page and the fold-out on every product.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+              - name: on_product
+                label: Also show in the product page fold-out
+                type: boolean
+                default: true
+          - name: button_note
+            label: Note under the Add to bag button
+            type: string
+          - name: bag_label
+            label: 'Bag: shipping line'
+            type: string
+          - name: bag_note
+            label: 'Bag: shipping note'
+            type: string
+          - name: size
+            label: Size & fit
+            type: object
+            description: Updates the Size Guide page and the fold-out on every product.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+              - name: on_product
+                label: Also show in the product page fold-out
+                type: boolean
+                default: true
+          - name: fold_outs
+            label: Fold-out info on every product
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                description: Leave a blank line to start a new paragraph.
+              - name: shared
+                label: Add shared text after it
+                type: select
+                description: Pulls in the text from the lists above, so it never has to be typed twice.
+                options:
+                  values:
+                    - value: shipping
+                      label: Shipping & returns
+                    - value: size
+                      label: Size & fit
       - name: product_page
         label: Product page text
         type: file
@@ -1051,25 +1162,6 @@ content:
           - name: bundle_note
             label: Bundle note
             type: string
-          - name: shipping_note
-            label: Note under the button
-            type: string
-          - name: accordions
-            label: Fold-out info
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{title}'
-            fields:
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: text
-                label: Text
-                type: text
-                description: Leave a blank line to start a new paragraph.
           - name: related_heading
             label: Heading above other products
             type: text
@@ -1497,12 +1589,6 @@ content:
         type: string
       - name: bag_total
         label: 'Bag: total line'
-        type: string
-      - name: bag_shipping
-        label: 'Bag: shipping line'
-        type: string
-      - name: bag_shipping_note
-        label: 'Bag: shipping note'
         type: string
       - name: checkout
         label: 'Bag: checkout button'
